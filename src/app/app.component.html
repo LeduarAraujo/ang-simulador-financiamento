@@ -1,0 +1,88 @@
+<main class="container">
+  <section class="card input-card">
+    <header>
+      <h1>Simulador de Financiamento</h1>
+      <p>Informe o valor do imóvel para ver a simulação com e sem reforço de entrada.</p>
+    </header>
+
+    <label class="field">
+      <span>Valor do imóvel</span>
+      <input
+        type="text"
+        inputmode="numeric"
+        placeholder="Ex.: 350.000,00"
+        [value]="valorImovelTexto"
+        (input)="updateValorImovel($event)"
+        (blur)="formatarValorImovel()"
+      />
+      <small>Os cálculos consideram financiamento Caixa (80%), 420 meses e multiplicador de parcela 2,5.</small>
+    </label>
+  </section>
+
+  <section class="card" *ngIf="simulacaoBase as base">
+    <header>
+      <h2>Simulação Básica</h2>
+      <p>Valor para simulação baseado apenas no valor do imóvel.</p>
+    </header>
+    <dl>
+      <div>
+        <dt>Valor do imóvel</dt>
+        <dd>{{ base.valorImovel | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+      <div>
+        <dt>Valor para simulação</dt>
+        <dd>{{ base.valorParaSimulacao | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+      <div>
+        <dt>Valor da entrada</dt>
+        <dd>{{ base.valorEntrada | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+      <div>
+        <dt>Valor a ser financiado sem juros</dt>
+        <dd>{{ base.valorFinanciadoSemJuros | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+      <div>
+        <dt>Valor a ser financiado com juros</dt>
+        <dd>{{ base.valorFinanciadoComJuros | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+      <div>
+        <dt>Valor das parcelas estimado</dt>
+        <dd>{{ base.valorParcelas | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="card" *ngIf="simulacaoComEntrada as reforcada">
+    <header>
+      <h2>Simulação com Reforço</h2>
+      <p>Valor para simulação composto por valor do imóvel + entrada calculada.</p>
+    </header>
+    <dl>
+      <div>
+        <dt>Valor do imóvel</dt>
+        <dd>{{ reforcada.valorImovel | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+      <div>
+        <dt>Valor para simulação</dt>
+        <dd>{{ reforcada.valorParaSimulacao | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+      <div>
+        <dt>Valor da entrada</dt>
+        <dd>{{ reforcada.valorEntrada | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+      <div>
+        <dt>Valor a ser financiado sem juros</dt>
+        <dd>{{ reforcada.valorFinanciadoSemJuros | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+      <div>
+        <dt>Valor a ser financiado com juros</dt>
+        <dd>{{ reforcada.valorFinanciadoComJuros | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+      <div>
+        <dt>Valor das parcelas estimado</dt>
+        <dd>{{ reforcada.valorParcelas | currency:'BRL':'symbol':'1.2-2' }}</dd>
+      </div>
+    </dl>
+  </section>
+</main>
+

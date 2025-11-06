@@ -1,0 +1,110 @@
+:host {
+  display: block;
+  padding: 2rem 1rem 3rem;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  box-shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
+  padding: 1.75rem;
+  display: grid;
+  gap: 1rem;
+  backdrop-filter: blur(12px);
+}
+
+.card header h1,
+.card header h2 {
+  margin: 0;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.card header p {
+  margin: 0;
+  color: #cbd5f5;
+  font-size: 0.95rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.field input {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background-color: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.field input::placeholder {
+  color: rgba(148, 163, 184, 0.6);
+}
+
+.field input:focus-visible {
+  outline: none;
+  border-color: rgba(96, 165, 250, 0.8);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  background-color: rgba(15, 23, 42, 0.98);
+}
+
+.field small {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: rgba(148, 163, 184, 0.7);
+}
+
+dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+dl > div:last-child {
+  border-bottom: none;
+}
+
+dt {
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+dd {
+  margin: 0;
+  font-weight: 700;
+  color: #22d3ee;
+}
+
+@media (min-width: 768px) {
+  .container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .input-card {
+    grid-column: span 2;
+  }
+}
+
